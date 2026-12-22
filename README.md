@@ -51,6 +51,10 @@ sudo bash networking/03-nftables-firewall/netns-test.sh
 sudo bash helpdesk/03-linux-troubleshooting/rerun-safe.sh
 ```
 
+GitHub runs the same Python, Rust, Sigma and repo checks from
+`.github/workflows/ci.yml` on `ubuntu-latest`. Codeberg Actions stay off
+until a self-hosted runner labelled `docker` exists.
+
 Python tools, Rust workspace, and Sigma rules:
 
 ```bash
@@ -301,7 +305,7 @@ python3 soc-analyst/04-attack-mapping/make_layer.py
 
 ![ATT&CK layer build](docs/screenshots/14-attack-layer.png)
 
-**Skills:** technique IDs, tying a behaviour to a Sigma rule or marking a gap. T1071.001 is still a detection gap even though IR-01 shows the beacon.
+**Skills:** technique IDs, tying a behaviour to a Sigma rule or marking a gap. T1071.001 now has a count rule for repeated outbound 443 connections. The first HTTPS contact is still a gap.
 
 ### Sigma rules
 
@@ -352,9 +356,9 @@ cargo test
 
 ## Security notes
 
-Ninety-nine flashcards across the five Security+ domains (20 / 25 / 17 / 22 / 15).
-The notes follow the SY0-701 objectives. They are not a passed exam, and the
-exam to read next is SY0-801, so this lab stays in progress.
+One hundred flashcards across the five Security+ domains (20 / 26 / 17 / 22 / 15).
+I read the SY0-801 objectives on 2026-12-22. The notes are not a passed exam,
+so this lab stays in progress.
 
 ```bash
 python3 security-plus/quiz.py --check --sample
@@ -371,7 +375,8 @@ python3 security-plus/quiz.py --check --sample
 - `sfc`, DISM, BitLocker, and the print spooler on a Windows guest.
 - The Wazuh all-in-one installer, on a VM sized for it.
 - A malware-traffic-analysis.net pcap, only in an isolated analysis VM, and the Splunk BOTS archive.
-- Reading the SY0-801 objectives against the current notes.
+- Finishing the SY0-801 gaps listed in `security-plus/sy0-801.md`, and sitting the exam.
+- Running the Fedora drill on a Fedora machine. It was not run on 2026-12-22.
 
 ## Licence
 

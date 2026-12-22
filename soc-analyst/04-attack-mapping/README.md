@@ -52,7 +52,7 @@ D4 — threat hunting.)
 | 4 | PowerShell resolves & contacts external host over 443 | Command and Control | T1071.001 Web Protocols | Sysmon 22, Sysmon 3, proxy/firewall logs | Gap — needs reputation/new-domain logic |
 | 5 | Executable written to `%APPDATA%` | Command and Control | T1105 Ingress Tool Transfer | Sysmon 11 | Gap (candidate rule) |
 | 6 | Run key → `%APPDATA%\SyncHelper\synchelper.exe` | Persistence | T1547.001 Registry Run Keys / Startup Folder | Sysmon 13 | [`win_registry_run_key_user_writable_path`](../05-sigma-rules/rules/win_registry_run_key_user_writable_path.yml) |
-| 7 | Regular outbound connections every ~60 s | Command and Control | T1071.001 Web Protocols (beaconing) | Sysmon 3, firewall/NetFlow | Gap — needs time-series analysis |
+| 7 | Regular outbound connections every ~60 s | Command and Control | T1071.001 Web Protocols (beaconing) | Sysmon 3, firewall/NetFlow | [`win_repeated_outbound_443_correlation`](../05-sigma-rules/rules/win_repeated_outbound_443_correlation.yml) |
 | 8 | `whoami /all` | Discovery | T1033 System Owner/User Discovery | Sysmon 1 | Gap (noisy alone; use in correlation) |
 | 9 | `net group "Domain Admins" /domain` | Discovery | T1069.002 Permission Groups Discovery: Domain Groups | Sysmon 1, Security 4688 | [`win_net_domain_admins_enumeration`](../05-sigma-rules/rules/win_net_domain_admins_enumeration.yml) |
 | 10 | 12 failed logons from one external IP in < 3 min | Credential Access | T1110.001 Brute Force: Password Guessing | Security 4625 | [`win_bruteforce_failed_logons_correlation`](../05-sigma-rules/rules/win_bruteforce_failed_logons_correlation.yml) |
@@ -80,7 +80,7 @@ D4 — threat hunting.)
 | Persistence | 2 | 1 | 1 |
 | Discovery | 2 | 1 | 1 |
 | Credential Access | 3 | 3 | 0 |
-| Command and Control | 4 | 1 | 3 |
+| Command and Control | 4 | 2 | 2 |
 | Stealth | 2 | 1 | 1 |
 
 (Row 3 and row 11 count towards two tactics each.) Biggest gap: **C2 /
@@ -95,12 +95,13 @@ network-based detection** → next step is Zeek or Suricata in the lab.
 
 ```text
 checked 15 technique IDs against ATT&CK Enterprise 19.2: all valid
-wrote coverage-layer.json: 15 techniques, 11 with a detection, 4 gaps
+wrote coverage-layer.json: 15 techniques, 12 with a detection, 3 gaps
 ```
 
-  The 4 gaps: T1566.001 (no mail logs in the lab), T1071.001 (C2 over HTTPS —
-  row 4 and the 60 s beacon in row 7), T1033 (`whoami`), T1564.001 (hidden
-  file name). The 13 candidate IDs for the public-dataset write-ups also
+  The 3 gaps: T1566.001 (no mail logs in the lab), T1033 (`whoami`),
+  T1564.001 (hidden file name). T1071.001 now has a count rule for the
+  60 s beacon in row 7. Row 4 is still a first-contact gap: one HTTPS
+  connection is not enough, and this repo has no reputation list. The 13 candidate IDs for the public-dataset write-ups also
   exist and are not deprecated in 19.2, but the mapping itself is unconfirmed.
 - Not done: Navigator heat-map screenshot (the layer file is the source; the
   screenshot only needs the upload step above).
@@ -113,7 +114,8 @@ wrote coverage-layer.json: 15 techniques, 11 with a detection, 4 gaps
 - Technique IDs and tactic names change between ATT&CK versions (Defense
   Evasion was split); checking against the official STIX data of a stated
   version avoids citing something that no longer exists.
-- Counting per technique hides detail: the layer says T1071.001 is a gap, but
-  the table shows it covers two different behaviours (first contact and beaconing).
-- My clearest gap is network-based detection (C2 over HTTPS, beaconing),
-  which host logs and Sigma rules on process events do not cover well.
+- Counting per technique hides detail: T1071.001 covers two behaviours.
+  The count rule catches the repeated beacon. The first HTTPS contact is
+  still a gap, because one connection is normal.
+- The remaining network gap is the first contact to a new host. A count
+  of later connections does not replace a reputation list or a proxy log.

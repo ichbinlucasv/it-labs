@@ -36,8 +36,11 @@ rpm -V bash
 
 ## After
 
-Ran today?  yes / no. Where:
+Ran today?  no. Where: this check was written on 2026-12-22 on a machine
+with no Fedora guest and no container runtime, so `dnf`, `ausearch` and
+`firewall-cmd` were not run. The commands above stay unmarked until I
+run them on Fedora.
 
-SELinux denial I can explain in one sentence, or "none":
+SELinux denial I can explain in one sentence, or "none": not run.
 
-Port or service I was tempted to open, and whether I did:
+Port or service I was tempted to open, and whether I did: not run.

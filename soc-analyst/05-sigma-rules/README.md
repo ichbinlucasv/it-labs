@@ -36,6 +36,7 @@ sigma plugin install splunk      # optional, to see Splunk SPL output
 | [`lnx_execution_from_tmp.yml`](rules/lnx_execution_from_tmp.yml) | Binary or script run from /tmp, /var/tmp, /dev/shm | T1059.004 | medium |
 | [`lnx_download_to_tmp_with_curl_wget.yml`](rules/lnx_download_to_tmp_with_curl_wget.yml) | curl/wget writing into temp dirs | T1105 | medium |
 | [`lnx_auditd_shadow_file_access.yml`](rules/lnx_auditd_shadow_file_access.yml) | auditd PATH record for /etc/shadow | T1003.008 | medium |
+| [`win_repeated_outbound_443_correlation.yml`](rules/win_repeated_outbound_443_correlation.yml) | **Correlation rule**: ≥4 outbound TCP connections from one process to one IP on port 443 in 5 min | T1071.001 | medium |
 
 ## Steps
 
@@ -70,7 +71,7 @@ sigma plugin install splunk      # optional, to see Splunk SPL output
 5. Tune: read the `falsepositives` field of each rule and think about how I
    would allow-list legitimate activity in a real environment.
 
-### Validation results (2026-09-27, sigma-cli 3.1.0)
+### Validation results (2026-12-22)
 
 ```text
 $ sigma check rules/
@@ -86,6 +87,7 @@ $ python validate_rules.py
 [HIT ] win_office_spawns_script_interpreter.yml: 1 result row(s) (events or correlation alerts) in windows samples
 [HIT ] win_powershell_encoded_hidden.yml: 1 result row(s) (events or correlation alerts) in windows samples
 [HIT ] win_registry_run_key_user_writable_path.yml: 1 result row(s) (events or correlation alerts) in windows samples
+[HIT ] win_repeated_outbound_443_correlation.yml: 1 result row(s) (events or correlation alerts) in windows samples
 ```
 
 The correlation rule produces 3 alerts, all for `203.0.113.45` (the 10th,

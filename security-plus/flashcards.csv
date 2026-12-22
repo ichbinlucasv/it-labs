@@ -98,3 +98,4 @@ Which French bodies handle data protection and national cybersecurity?,CNIL (dat
 Why run phishing simulation campaigns?,To measure and improve user awareness and the reporting of suspicious emails,5
 What is due diligence in vendor selection?,"Investigating a vendor's security, finances and practices before signing",5
 Who is accountable for a data set: owner or custodian?,The data owner is accountable; the custodian handles day-to-day protection,5
+What is a prompt injection?,"An instruction hidden in input that tries to override the model's original task",2
