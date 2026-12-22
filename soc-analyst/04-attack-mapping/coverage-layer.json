@@ -69,7 +69,7 @@
     },
     {
       "techniqueID": "T1071.001",
-      "score": 0,
+      "score": 1,
       "comment": "#4 PowerShell resolves & contacts external host over 443; #7 Regular outbound connections every ~60 s",
       "enabled": true
     },

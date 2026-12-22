@@ -2,7 +2,7 @@
 
 **English** · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-**Status:** In progress — the notes and a 99-card CSV were written for SY0-701. The exam I will sit is SY0-801. I have not taken it. This lab is Done only when I pass SY0-801.
+**Status:** In progress — the notes started as SY0-701. I read the SY0-801 objectives on 2026-12-22 ([sy0-801.md](sy0-801.md)). I have not taken the exam. This lab is Done only when I pass SY0-801.
 
 ## Goal
 
@@ -22,8 +22,8 @@ deck so Anki does not split into three files.
 - SY0-701 facts I already wrote down (I will check the SY0-801 page
   before I book): up to 90 questions (multiple choice and
   performance-based), 90 minutes, passing score 750 on a 100–900 scale.
-- SY0-701 domain weights used for these notes: D1 12 %, D2 22 %, D3 18 %,
-  D4 28 %, D5 20 %.
+- SY0-801 domain weights: D1 16 %, D2 24 %, D3 19 %, D4 27 %, D5 14 %.
+  The older SY0-701 weights were 12 / 22 / 18 / 28 / 20.
 
 | Domain | Notes | Related labs |
 |--------|-------|--------------|
@@ -64,6 +64,6 @@ not pretend to be a scored practice exam.
 
 ## What I learned
 
-- The deck has 99 cards: domain 1 has 20, domain 2 has 25, domain 3 has 17, domain 4 has 22, domain 5 has 15. Domain 4 is the largest set of notes I can tie to a lab (logs, tickets, detections).
+- The deck has 100 cards: domain 1 has 20, domain 2 has 26, domain 3 has 17, domain 4 has 22, domain 5 has 15. Domain 4 is the largest set of notes I can tie to a lab (logs, tickets, detections).
 - Writing the card in my own words is the review. The CSV check only proves the file is well formed.
-- These notes follow SY0-701 weights. The exam I would book is SY0-801, so this page stays in progress until that objective list has been read against the notes. Passing the exam is a separate fact and it has not happened.
+- I read the SY0-801 objectives on 2026-12-22. The gap list is in [sy0-801.md](sy0-801.md). This page stays in progress. Passing the exam is a separate fact and it has not happened.

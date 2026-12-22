@@ -54,6 +54,14 @@ twin, deauth), on-path (MITM), credential replay.
 **Other:** privilege escalation, replay, forgery, downgrade, collision
 (hash), birthday attack.
 
+## AI threats (SY0-801, 2.6)
+
+A model can be poisoned with bad training data, steered by a prompt
+injection, or leak data that was pasted into it. Hallucinations are
+confident wrong answers. Jailbreaking and evasion try to get past the
+model's own limits. Bias and weak explainability are operational risks,
+not only ethics notes. I do not paste lab secrets into a cloud model.
+
 ## Mitigations
 
 Segmentation, access control (ACLs, permissions), application allow-listing,
